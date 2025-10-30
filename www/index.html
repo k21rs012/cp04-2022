@@ -43,6 +43,14 @@
             $('#btnD').click(function(e) {
                 btnDClick(e);
             });
+
+            $('#btnResetMinute').click(function(e) {
+                btnResetMinuteClick(e);
+            });
+
+            $('#btnResetSecond').click(function(e) {
+                btnResetSecondClick(e);
+            });
             init();
         });
 
@@ -170,6 +178,18 @@
             btnCClick(null);
         }
 
+        // ButtonResetMinuteがクリックされた時の処理
+        function btnResetMinuteClick(e) {
+            $("#minute").val(0);
+            $("#disp1").html("分をリセットしました。");
+        }
+
+        // ButtonResetSecondがクリックされた時の処理
+        function btnResetSecondClick(e) {
+            $("#second").val(0);
+            $("#disp1").html("秒をリセットしました。");
+        }
+
         // Alarmの処理
         function alarm() {
             var canvas = $("#mycanvas")[0];
@@ -256,6 +276,8 @@
     <button id="btnB">Stop</button>
     <button id="btnC">Set</button>
     <button id="btnD">5分タイマー</button>
+    <button id="btnResetMinute">分リセット</button>
+    <button id="btnResetSecond">秒リセット</button>
     <input type="number" id="minute" value=0>
     <input type="number" id="second" value=15>
 </body>
